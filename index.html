@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Earth</title>
+    <!-- font awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- DaisyUi and Tailwind CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- open sans used as font style because i guess there is no particular font style given in figma file -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-[#f0fdf4]">
+    <header>
+        <div class="navbar bg-[#15803d] px-12 shadow-sm">
+            <div class="navbar-start">
+                <div class="dropdown">
+                    <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h8m-8 6h16" />
+                        </svg>
+                    </div>
+                    <ul tabindex="0"
+                        class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
+                        <li><a>About</a></li>
+                        <li><a>Gallery</a></li>
+                        <li><a>Plant a Tree</a></li>
+                    </ul>
+                </div>
+                <a class=" text-xl text-white">Green Earth</a>
+            </div>
+            <div class="navbar-center text-white hidden lg:flex">
+                <ul class="menu menu-horizontal px-1">
+                    <li><a>About</a></li>
+                    <li><a>Gallery</a></li>
+                    <li><a>Plant a Tree</a></li>
+                </ul>
+            </div>
+            <div class="navbar-end ">
+                <a class="btn rounded-full bg-yellow-300 hover:bg-yellow-500 text-green-700">Plant a tree</a>
+            </div>
+        </div>
+    </header>
+
+    <section>
+        <div class="banner flex flex-col sm:flex-row items-center justify-between bg-[#CFF0DC] sm:px-8">
+            <!-- Left Image -->
+            <img src="assets/hero-leaf1.png" alt="Left"
+                class="w-full sm:w-auto h-auto object-contain max-w-xs sm:max-w-none sm:mb-0" />
+
+            <!-- Heading -->
+            <div class="parent justify-center items-center">
+                <h1 class=" text-green-700 text-center text-5xl font-bold  px-2 mb-5 ">
+                    Plant a Tree, Grow a Future
+                </h1>
+                <p class="text-green-400">Join our mission to plant 1 million trees and make the Earth greener for
+                    future
+                    generations.</p>
+                <div class=""><button class=" btn rounded-full bg-yellow-300 hover:bg-yellow-500 text-green-700">Get
+                        Involved</button></div>
+            </div>
+            <!-- Right Image -->
+            <img src="assets/hero-leaf2.png" alt="Right"
+                class="w-full sm:w-auto h-auto object-contain max-w-xs sm:max-w-none" />
+        </div>
+    </section>
+
+
+    <!-- Choose Your Trees Section -->
+    <section class="bg-[#EFFFF4] px-4 sm:px-8 py-8">
+        <!-- Heading -->
+        <h2 class="text-2xl font-bold text-center mb-6">Choose Your Trees</h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+            <!-- Categories -->
+            <aside id="categories" class="lg:col-span-2 bg-[#F7F1F6] p-4 rounded-lg shadow">
+                <h3 class="font-bold mb-4">Categories</h3>
+                <ul class="space-y-2">
+                    <li><button class="w-full text-left px-3 py-2 bg-green-600 text-white rounded" id="cat-all">All
+                            Trees</button></li>
+                    <li><button class="w-full text-left px-3 py-2 hover:bg-green-100 rounded" id="cat-fruit">Fruit
+                            Trees</button></li>
+                    <li><button class="w-full text-left px-3 py-2 hover:bg-green-100 rounded" id="cat-flower">Flowering
+                            Trees</button></li>
+                    <li><button class="w-full text-left px-3 py-2 hover:bg-green-100 rounded" id="cat-shade">Shade
+                            Trees</button></li>
+                    <li><button class="w-full text-left px-3 py-2 hover:bg-green-100 rounded"
+                            id="cat-medicinal">Medicinal Trees</button></li>
+                    <li><button class="w-full text-left px-3 py-2 hover:bg-green-100 rounded" id="cat-timber">Timber
+                            Trees</button></li>
+                    <li><button class="w-full text-left px-3 py-2 hover:bg-green-100 rounded"
+                            id="cat-evergreen">Evergreen Trees</button></li>
+                    <li><button class="w-full text-left px-3 py-2 hover:bg-green-100 rounded"
+                            id="cat-ornamental">Ornamental Plants</button></li>
+                    <li><button class="w-full text-left px-3 py-2 hover:bg-green-100 rounded"
+                            id="cat-bamboo">Bamboo</button></li>
+                    <li><button class="w-full text-left px-3 py-2 hover:bg-green-100 rounded"
+                            id="cat-climbers">Climbers</button></li>
+                    <li><button class="w-full text-left px-3 py-2 hover:bg-green-100 rounded" id="cat-aquatic">Aquatic
+                            Plants</button></li>
+                </ul>
+            </aside>
+
+            <!-- Cards Section -->
+            <main id="tree-cards" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Single Card -->
+                <div class="bg-white rounded-lg shadow p-4" id="tree-card-1">
+                    <div class="w-full h-32 bg-gray-200 rounded mb-3"></div>
+                    <h4 class="font-bold">Mango Tree</h4>
+                    <p class="text-sm text-gray-600">A fast-growing tropical tree that produces delicious, juicy mangoes
+                        during summer.</p>
+                    <span class="inline-block mt-2 px-3 py-1 text-sm bg-green-100 text-green-700 rounded">Fruit
+                        Tree</span>
+                    <div class="flex items-center justify-between mt-4">
+                        <span class="font-bold">৳500</span>
+                        <button class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700" id="add-cart-1">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Duplicate above card with different IDs for more trees -->
+                <div class="bg-white rounded-lg shadow p-4" id="tree-card-2">
+                    <div class="w-full h-32 bg-gray-200 rounded mb-3"></div>
+                    <h4 class="font-bold">Guava Tree</h4>
+                    <p class="text-sm text-gray-600">A fruit tree known for producing sweet and nutritious guavas.</p>
+                    <span class="inline-block mt-2 px-3 py-1 text-sm bg-green-100 text-green-700 rounded">Fruit
+                        Tree</span>
+                    <div class="flex items-center justify-between mt-4">
+                        <span class="font-bold">৳500</span>
+                        <button class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700" id="add-cart-2">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Cart Section -->
+            <aside id="cart" class="lg:col-span-3 bg-[#EFFFF4] p-4 rounded-lg shadow">
+                <h3 class="font-bold mb-4">Your Cart</h3>
+                <ul id="cart-items" class="space-y-3">
+                    <!-- Example cart item -->
+                    <li class="flex justify-between items-center border-b pb-2">
+                        <span>Mango Tree</span>
+                        <span>৳500 × 1</span>
+                        <button class="text-red-500 text-sm" id="remove-cart-1">✕</button>
+                    </li>
+                </ul>
+                <div class="flex justify-between mt-4 font-bold">
+                    <span>Total:</span>
+                    <span id="cart-total">৳1000</span>
+                </div>
+            </aside>
+        </div>
+    </section>
+  
+
+    <script src="index.js"></script>
+</body>
+
+</html>
