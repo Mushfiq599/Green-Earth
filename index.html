@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -22,7 +21,7 @@
 
 <body class="bg-[#f0fdf4]">
     <header>
-        <div class="navbar bg-[#15803d] px-12 shadow-sm">
+        <div class="navbar bg-[#15803d] px-20 shadow-sm">
             <div class="navbar-start">
                 <div class="dropdown">
                     <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
@@ -34,52 +33,47 @@
                     </div>
                     <ul tabindex="0"
                         class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
-                        <li>About</li>
-                        <li>Gallery</li>
-                        <li>Plant a Tree</li>
+                        <li><a>About</a></li>
+                        <li><a>Gallery</a></li>
+                        <li><a>Plant a Tree</a></li>
                     </ul>
                 </div>
-                <a class=" text-xl text-white">Green Earth</a>
+                <a class="text-xl text-white font-bold">Green Earth</a>
             </div>
-            <div class="navbar-center text-white hidden lg:flex">
-                <ul class="menu menu-horizontal px-1">
-                    <li>About</li>
-                    <li>Gallery</li>
-                    <li>Plant a Tree</li>
+            <div class="navbar-center hidden lg:flex">
+                <ul class="menu menu-horizontal px-1 space-x-8 text-white font-medium">
+                    <li><a>About</a></li>
+                    <li><a>Gallery</a></li>
+                    <li><a>Plant a Tree</a></li>
                 </ul>
             </div>
-            <div class="navbar-end ">
-                <a class="btn rounded-full bg-yellow-300 hover:bg-yellow-500 text-green-700">Plant a tree</a>
+            <div class="navbar-end">
+                <a class="btn rounded-full bg-yellow-300 hover:bg-yellow-500 text-green-700">Plant a Tree</a>
             </div>
         </div>
     </header>
-
     <section>
-        <div class="banner flex flex-col sm:flex-row items-center justify-between bg-[#CFF0DC] sm:px-8">
-            <!-- Left Image -->
-            <img src="assets/hero-leaf1.png" alt="Left"
-                class="w-full sm:w-auto h-auto object-contain max-w-xs sm:max-w-none sm:mb-0" />
-
-            <!-- Heading -->
-            <div class="parent justify-center items-center">
-                <h1 class=" text-green-700 text-center text-5xl font-bold  px-2 mb-5 ">
+        <div class="banner flex flex-col sm:flex-row items-end justify-between bg-[#CFF0DC] sm:px-8 ">
+            <img src="assets/hero-leaf1.png" alt="Left" class="w-40 sm:w-56 lg:w-auto h-auto object-contain" />
+            <div class="flex flex-col justify-center items-center text-center px-4 sm:px-8 max-w-2xl mb-[40px]">
+                <h1 class="text-green-700 text-3xl sm:text-4xl lg:text-4xl font-bold mb-3">
                     Plant a Tree, Grow a Future
                 </h1>
-                <p class="text-green-400">Join our mission to plant 1 million trees and make the Earth greener for
-                    future
-                    generations.</p>
-                <div class=""><button class=" btn rounded-full bg-yellow-300 hover:bg-yellow-500 text-green-700">Get
-                        Involved</button></div>
+                <p class="text-green-600 text-xs sm:text-lg mb-4">
+                    Join our mission to plant 1 million trees and make the Earth greener for
+                    future generations.
+                </p>
+                <button
+                    class="btn rounded-full bg-yellow-300 hover:bg-yellow-500 text-green-700 px-6 py-2 font-semibold">
+                    Get Involved
+                </button>
             </div>
-            <!-- Right Image -->
             <img src="assets/hero-leaf2.png" alt="Right"
-                class="w-full sm:w-auto h-auto object-contain max-w-xs sm:max-w-none" />
+                class="w-40 sm:w-56 lg:w-auto h-auto object-contain" />
         </div>
     </section>
-
-
     <section class="text-center py-6">
-        <h1 class="text-3xl font-bold text-green-700">Choose Your Trees</h1>
+        <h1 class="text-3xl font-bold text-[#1F2937]">Choose Your Trees</h1>
     </section>
 
     <main class="container mx-auto px-4 grid grid-cols-1 lg:grid-cols-12 gap-6">

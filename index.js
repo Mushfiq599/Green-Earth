@@ -60,14 +60,13 @@ const displayCategories = (categories) => {
     setActiveCategory(allBtn)
 };
 
+// active section
 const setActiveCategory = (activeBtn) => {
     const buttons = document.querySelectorAll(".category-btn");
     buttons.forEach((btn) => {
-        btn.classList.remove("bg-green-600", "text-white"); // remove active style
-        btn.classList.add("bg-[#f0fdf4]", "text-[#1F2937]"); // reset style
+        btn.classList.remove("bg-green-600", "text-white"); 
+        btn.classList.add("bg-[#f0fdf4]", "text-[#1F2937]");
     });
-
-    // Apply active style to clicked button
     activeBtn.classList.remove("bg-[#f0fdf4]", "text-[#1F2937]");
     activeBtn.classList.add("bg-green-600", "text-white");
 };
@@ -97,21 +96,21 @@ const displayPlants = (plants) => {
         card.className = "bg-white rounded-lg shadow p-4";
 
         card.innerHTML = `
-      <div class="w-full h-48 bg-gray-200 rounded mb-3 flex items-center justify-center overflow-hidden">
+        <div class="w-full h-48 bg-gray-200 rounded mb-3 flex items-center justify-center overflow-hidden">
         <img src="${plant.image}" alt="${plant.name}" class="object-cover h-full w-full">
-      </div>
-      <h4 onclick="showPlantDetails('${plant.id}')" class="font-bold cursor-pointer text-green-700 hover:underline">
+        </div>
+        <h4 onclick="showPlantDetails('${plant.id}')" class="font-bold cursor-pointer text-green-700 hover:underline">
         ${plant.name}
-      </h4>
-      <p class="text-sm text-gray-600">${plant.description}</p>
-      <div class="flex items-center justify-between mt-3">
+        </h4>
+        <p class="text-sm text-gray-600">${plant.description}</p>
+        <div class="flex items-center justify-between mt-3">
         <span class="px-3 py-1 text-xs bg-green-100 text-green-700 rounded-full">${plant.category}</span>
         <span class="font-bold text-[#1F2937]">৳${plant.price}</span>
-      </div>
-      <button 
-  class="w-full mt-3 bg-green-600 text-white px-4 py-2 rounded-full hover:bg-green-700"
-  onclick="addToCart(${plant.id},'${plant.name}', ${plant.price})">
-  Add to Cart
+        </div>
+        <button 
+        class="w-full mt-3 bg-green-600 text-white px-4 py-2 rounded-full hover:bg-green-700"
+        onclick="addToCart(${plant.id},'${plant.name}', ${plant.price})">
+        Add to Cart
 </button>
     `;
         cardContainer.appendChild(card);
