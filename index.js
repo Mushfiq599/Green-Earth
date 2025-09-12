@@ -1,4 +1,4 @@
-// Global cart array
+
 let cart = [];
 
 const loadAllPlants = () => {
@@ -27,18 +27,16 @@ const displayCategories = (categories) => {
     const categoryList = document.getElementById("category-list");
     categoryList.innerHTML = "";
 
-    // Add "All Trees" button first
     const allBtn = document.createElement("button");
     allBtn.textContent = "All Trees";
-    allBtn.className = "btn btn-sm btn-block bg-green-100 text-green-700";
+    allBtn.className = "btn bg-[#f0fdf4] hover:bg-[#15803d] text-[#1F2937]";
     allBtn.onclick = () => loadAllPlants();
     categoryList.appendChild(allBtn);
 
-    // Loop through categories
     categories.forEach((category) => {
         const btn = document.createElement("button");
         btn.textContent = category.category_name;
-        btn.className = "btn btn-sm btn-block";
+        btn.className = "btn bg-[#f0fdf4] hover:bg-[#15803d] text-[#1F2937]";
         btn.onclick = () => loadCategoryPlants(category.id);
         categoryList.appendChild(btn);
     });
@@ -56,7 +54,6 @@ const loadCategoryPlants = (id) => {
                 console.error("No plants in category:", data);
             }
         })
-        .catch((err) => console.error("Error loading category plants:", err));
 };
 
 
@@ -64,7 +61,6 @@ const loadCategoryPlants = (id) => {
 const displayPlants = (plants) => {
     const cardContainer = document.getElementById("tree-cards");
     cardContainer.innerHTML = "";
-
     plants.forEach((plant) => {
         const card = document.createElement("div");
         card.className = "bg-white rounded-lg shadow p-4";
@@ -73,22 +69,20 @@ const displayPlants = (plants) => {
       <div class="w-full h-48 bg-gray-200 rounded mb-3 flex items-center justify-center overflow-hidden">
         <img src="${plant.image}" alt="${plant.name}" class="object-cover h-full w-full">
       </div>
-      <h4 class="font-bold cursor-pointer text-green-700 hover:underline" onclick="showPlantDetails(${plant.id})">
+      <h4 onclick="showPlantDetails(${plant.id})" class="font-bold cursor-pointer text-green-700 hover:underline">
         ${plant.name}
       </h4>
-      <p class="text-sm text-gray-600">${plant.description.slice(0, 80)}...</p>
+      <p class="text-sm text-gray-600">${plant.description}</p>
       <div class="flex items-center justify-between mt-3">
-        <span class="px-3 py-1 text-xs bg-green-100 text-green-700 rounded">${plant.category}</span>
-        <span class="font-bold">৳${plant.price}</span>
+        <span class="px-3 py-1 text-xs bg-green-100 text-green-700 rounded-full">${plant.category}</span>
+        <span class="font-bold text-[#1F2937]">৳${plant.price}</span>
       </div>
       <button 
-  class="w-full mt-3 bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700"
-  onclick="addToCart('${plant.id}', '${plant.name}', ${plant.price})">
+  class="w-full mt-3 bg-green-600 text-white px-4 py-2 rounded-full hover:bg-green-700"
+  onclick="addToCart(${plant.id},'${plant.name}', ${plant.price})">
   Add to Cart
 </button>
-
     `;
-
         cardContainer.appendChild(card);
     });
 };
@@ -110,17 +104,16 @@ const updateCart = () => {
         total += item.price;
 
         const li = document.createElement("li");
-        li.className = "flex justify-between items-center py-1 border-b";
+        li.className = "items-center px-2 py-1 bg-[#f0fdf4]";
 
         li.innerHTML = `
-      <span>${item.name}</span>
-      <div>
+        <span>${item.name}</span>
+        <div class="flex justify-between">
         <span>৳${item.price}</span>
         <button onclick="removeFromCart(${index})" 
-          class="text-red-500 ml-2 hover:text-red-700">❌</button>
-      </div>
+        class=" text-red-500 ml-2 hover:text-red-700">❌</button>
+        </div>
     `;
-
         cartContainer.appendChild(li);
     });
 
@@ -133,27 +126,27 @@ const removeFromCart = (index) => {
     updateCart();
 };
 
-
-
-
 // ===== Show Plant Details in Modal =====
 const showPlantDetails = async (id) => {
-    const res = await fetch(`https://openapi.programming-hero.com/api/plant/${id}`);
-    const data = await res.json();
-    const plant = data.plant;
+    const url = `https://openapi.programming-hero.com/api/plant/${id}`
+    console.log(url)
+    const res = await fetch(url)
+    const data = await res.json()
+    displayPlantDetails(data.plant)
+}
 
-    const modalContent = document.getElementById("modal-content");
-    modalContent.innerHTML = `
-        <img src="${plant.image}" alt="${plant.name}" class="w-full h-48 object-cover rounded mb-3">
-        <h2 class="text-xl font-bold mb-2">${plant.name}</h2>
-        <p>${plant.description}</p>
-        <p class="mt-2 font-bold text-green-700">Category: ${plant.category}</p>
-        <p class="font-bold">Price: ৳${plant.price}</p>
-    `;
-    document.getElementById("plantModal").showModal();
-};
+const displayPlantDetails = (plant) =>{
+    const modalContainer = document.getElementById("modal-container")
+    modalContainer.innerHTML = `
+    <h3 class="font-bold text-lg text-green-700">${plant.name}</h3>
+    <img src="${plant.image}" alt="Tree" class="w-full h-48 object-cover rounded my-3">
+    <p class="py-2 text-gray-600">${plant.description}</p>
+    <p class="mt-2"><span class="font-bold">Category:</span> ${plant.category} </p>
+    <p class="mt-1"><span class="font-bold">Price:</span> ৳${plant.price}</p>
+    `
+        document.getElementById("my_modal_5").showModal();
+}
 
-// ===== Initialize =====
 loadAllPlants()
 loadCategories();
-loadCategoryPlants(); // load default category
+loadCategoryPlants(); 

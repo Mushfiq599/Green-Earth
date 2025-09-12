@@ -78,18 +78,17 @@
     </section>
 
 
-        <header class="text-center py-6">
+    <section class="text-center py-6">
         <h1 class="text-3xl font-bold text-green-700">Choose Your Trees</h1>
-    </header>
+    </section>
 
-    <!-- Main Layout -->
     <main class="container mx-auto px-4 grid grid-cols-1 lg:grid-cols-12 gap-6">
 
         <!-- Categories -->
-        <aside class="lg:col-span-2 bg-white shadow rounded p-4">
+        <aside class="lg:col-span-2 rounded p-4">
             <h2 class="font-bold text-lg mb-3">Categories</h2>
-            <div id="category-list" class="flex flex-col space-y-1">
-                <!-- Categories load here -->
+            <div id="category-list" class="flex flex-col space-y-2 ">
+            
             </div>
         </aside>
 
@@ -100,28 +99,29 @@
             </div>
 
             <div id="tree-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Cards load here -->
+            
             </div>
         </section>
 
         <!-- Cart -->
-        <aside class="lg:col-span-3 bg-white shadow rounded p-4">
+        <aside class="lg:col-span-3 text-[#1F2937] bg-white shadow rounded p-4">
             <h2 class="font-bold text-lg mb-3">Your Cart</h2>
             <ul id="cart-list" class="space-y-2">
-                <!-- Cart items load here -->
+            
             </ul>
-            <div class="mt-4 font-bold flex justify-between">
+            <div class="mt-4 text-[#1F2937] font-bold flex justify-between">
                 <span>Total:</span>
                 <span id="total-price">৳0</span>
             </div>
         </aside>
 
     </main>
+    <!-- modal -->
+    <dialog id="my_modal_5" class="modal modal-bottom sm:modal-middle">
+        <div class="modal-box">
+            <div id="modal-container" class="space-y-5">
 
-    <!-- Plant Detail Modal -->
-    <dialog id="plantModal" class="modal">
-        <div class="modal-box max-w-lg">
-            <div id="modal-content"></div>
+            </div>
             <div class="modal-action">
                 <form method="dialog">
                     <button class="btn">Close</button>
@@ -130,7 +130,7 @@
         </div>
     </dialog>
 
-
     <script src="index.js"></script>
 </body>
+
 </html>
