@@ -69,7 +69,7 @@ const displayPlants = (plants) => {
       <div class="w-full h-48 bg-gray-200 rounded mb-3 flex items-center justify-center overflow-hidden">
         <img src="${plant.image}" alt="${plant.name}" class="object-cover h-full w-full">
       </div>
-      <h4 onclick="showPlantDetails(${plant.id})" class="font-bold cursor-pointer text-green-700 hover:underline">
+      <h4 onclick="showPlantDetails('${plant.id}')" class="font-bold cursor-pointer text-green-700 hover:underline">
         ${plant.name}
       </h4>
       <p class="text-sm text-gray-600">${plant.description}</p>
@@ -129,20 +129,21 @@ const removeFromCart = (index) => {
 // ===== Show Plant Details in Modal =====
 const showPlantDetails = async (id) => {
     const url = `https://openapi.programming-hero.com/api/plant/${id}`
-    console.log(url)
+    // console.log(url)
     const res = await fetch(url)
     const data = await res.json()
-    displayPlantDetails(data.plant)
+    displayPlantDetails(data.plants)
 }
 
-const displayPlantDetails = (plant) =>{
+const displayPlantDetails = (plants) =>{
+    console.log(plants)
     const modalContainer = document.getElementById("modal-container")
     modalContainer.innerHTML = `
-    <h3 class="font-bold text-lg text-green-700">${plant.name}</h3>
-    <img src="${plant.image}" alt="Tree" class="w-full h-48 object-cover rounded my-3">
-    <p class="py-2 text-gray-600">${plant.description}</p>
-    <p class="mt-2"><span class="font-bold">Category:</span> ${plant.category} </p>
-    <p class="mt-1"><span class="font-bold">Price:</span> ৳${plant.price}</p>
+    <h3 class="font-bold text-lg text-green-700">${plants.name}</h3>
+    <img src="${plants.image}" alt="Tree" class="w-full h-48 object-cover rounded my-3">
+    <p class="py-2 text-gray-600">${plants.description}</p>
+    <p class="mt-2"><span class="font-bold">Category:</span> ${plants.category} </p>
+    <p class="mt-1"><span class="font-bold">Price:</span> ৳${plants.price}</p>
     `
         document.getElementById("my_modal_5").showModal();
 }
