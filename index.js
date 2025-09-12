@@ -1,10 +1,19 @@
-
 let cart = [];
 
+const showLoader = () => {
+    document.getElementById("loader").classList.remove("hidden");
+};
+
+const hideLoader = () => {
+    document.getElementById("loader").classList.add("hidden");
+};
+
 const loadAllPlants = () => {
+    showLoader();
     fetch("https://openapi.programming-hero.com/api/plants")
         .then((res) => res.json())
         .then((data) => {
+            hideLoader();
             if (data.plants) {
                 displayPlants(data.plants);
             } else {
@@ -22,6 +31,7 @@ const loadCategories = async () => {
     displayCategories(data.categories);
 };
 
+
 // ===== Display Categories =====
 const displayCategories = (categories) => {
     const categoryList = document.getElementById("category-list");
@@ -29,25 +39,46 @@ const displayCategories = (categories) => {
 
     const allBtn = document.createElement("button");
     allBtn.textContent = "All Trees";
-    allBtn.className = "btn bg-[#f0fdf4] hover:bg-[#15803d] text-[#1F2937]";
-    allBtn.onclick = () => loadAllPlants();
+    allBtn.className = "btn bg-[#f0fdf4] hover:bg-[#15803d] text-[#1F2937] category-btn";
+    allBtn.onclick = () => {
+        setActiveCategory(allBtn)
+        loadAllPlants();
+    };
     categoryList.appendChild(allBtn);
 
     categories.forEach((category) => {
         const btn = document.createElement("button");
         btn.textContent = category.category_name;
-        btn.className = "btn bg-[#f0fdf4] hover:bg-[#15803d] text-[#1F2937]";
-        btn.onclick = () => loadCategoryPlants(category.id);
+        btn.className = "btn bg-[#f0fdf4] hover:bg-[#15803d] text-[#1F2937] category-btn";
+        btn.onclick = () => {
+            setActiveCategory(btn)
+            loadCategoryPlants(category.id);
+        };
         categoryList.appendChild(btn);
     });
+
+    setActiveCategory(allBtn)
 };
 
+const setActiveCategory = (activeBtn) => {
+    const buttons = document.querySelectorAll(".category-btn");
+    buttons.forEach((btn) => {
+        btn.classList.remove("bg-green-600", "text-white"); // remove active style
+        btn.classList.add("bg-[#f0fdf4]", "text-[#1F2937]"); // reset style
+    });
+
+    // Apply active style to clicked button
+    activeBtn.classList.remove("bg-[#f0fdf4]", "text-[#1F2937]");
+    activeBtn.classList.add("bg-green-600", "text-white");
+};
 
 // ===== Load Plants by Category =====
 const loadCategoryPlants = (id) => {
+    showLoader()
     fetch(`https://openapi.programming-hero.com/api/category/${id}`)
         .then((res) => res.json())
         .then((data) => {
+            hideLoader();
             if (data.plants) {
                 displayPlants(data.plants);
             } else {
@@ -135,7 +166,7 @@ const showPlantDetails = async (id) => {
     displayPlantDetails(data.plants)
 }
 
-const displayPlantDetails = (plants) =>{
+const displayPlantDetails = (plants) => {
     console.log(plants)
     const modalContainer = document.getElementById("modal-container")
     modalContainer.innerHTML = `
@@ -145,7 +176,7 @@ const displayPlantDetails = (plants) =>{
     <p class="mt-2"><span class="font-bold">Category:</span> ${plants.category} </p>
     <p class="mt-1"><span class="font-bold">Price:</span> ৳${plants.price}</p>
     `
-        document.getElementById("my_modal_5").showModal();
+    document.getElementById("my_modal_5").showModal();
 }
 
 loadAllPlants()
